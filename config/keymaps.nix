@@ -17,11 +17,6 @@
       action = ":cprev<CR>";
     }
     {
-      mode = "n";
-      key = "<leader>r";
-      action = ":mksession! Session.vim | restart source Session.vim<CR>";
-    }
-    {
       action.__raw = "function() vim.lsp.buf.code_action() end";
       key = "<leader>ca";
       options = {
