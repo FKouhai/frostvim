@@ -14,7 +14,7 @@ A Nix flake providing a customized Neovim configuration built with [Nixvim](http
 
 Every directory under `config/plugins/` and `config/colorschemes/` is automatically exposed as its own `nixvimModules.<name>` entry. Current modules:
 
-`blink` · `clipboard-image` · `cmp` · `code_companion` · `dashboard` · `git` · `go` · `images` · `kanagawa` · `lint` · `lsp` · `lualine` · `luasnip` · `lzn` · `markdown-preview` · `mini` · `noice` · `oil` · `opencode` · `presence` · `quicker` · `snacks` · `telekasten` · `tree-sitter` · `trouble` · `web-devicons` · `which-key`
+`blink` · `clipboard-image` · `git` · `go` · `images` · `kanagawa` · `lint` · `lsp` · `lualine` · `luasnip` · `lzn` · `markdown-preview` · `mini` · `oil` · `presence` · `quicker` · `snacks` · `telekasten` · `tree-sitter` · `trouble` · `ui2` · `web-devicons` · `which-key`
 
 ---
 
@@ -121,54 +121,19 @@ programs.nixvim = {
 
 ---
 
-## Completion engine: cmp vs blink
+## Completion engine: blink
 
-Frostvim ships two completion engines. They are **mutually exclusive** — enabling
-one automatically disables the other.
-
-| Module | Default | Engine |
-|--------|---------|--------|
-| `cmp` | **enabled** | nvim-cmp — mature, wide ecosystem |
-| `blink` | disabled | blink.cmp — fast, native, neovim 0.10+ |
-
-### Switching to blink
-
-```nix
-programs.nixvim = {
-  enable = true;
-  imports = [ inputs.frostvim.nixvimModules.default ];
-
-  # Enabling blink automatically disables cmp
-  blink.enable = true;
-};
-```
+Blink.cmp is the default (and only) completion engine; nvim-cmp support was dropped.
 
 blink comes pre-configured with:
-- `blink-compat` (nvim-cmp source compatibility, useful for plugins like `codecompanion`)
+- `blink-compat` (nvim-cmp source compatibility shim)
 - `blink-pairs` (auto-pairs with rainbow bracket highlights)
 - `blink-indent` (rainbow indent guides)
 - `blink-cmp-spell` (vim spellcheck as a completion source)
 - `blink-cmp-words` (dictionary word completion)
-- neovim's built-in snippet engine (`vim.snippet`)
+- LuaSnip as the snippet engine (friendly-snippets included)
 
-### Keeping cmp, disabling blink
-
-cmp is on by default. Nothing extra is needed. To be explicit:
-
-```nix
-{ cmp.enable = true; }
-```
-
-### Disabling both
-
-If you want to bring your own completion setup entirely:
-
-```nix
-{
-  cmp.enable = false;
-  blink.enable = false;
-}
-```
+To bring your own completion setup entirely: `{ blink.enable = false; }`
 
 ---
 
