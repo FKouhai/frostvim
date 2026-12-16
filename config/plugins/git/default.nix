@@ -40,24 +40,19 @@
           };
         };
 
-        lazygit = {
-          enable = true;
-        };
-
         fugitive.enable = true;
-        diffview.enable = true;
 
         git-conflict = {
           enable = true;
           settings = {
             default_commands = true;
             default_mappings = {
-              both = "b";
-              next = "nn";
-              none = "0";
-              ours = "o";
-              prev = "p";
-              theirs = "t";
+              both = "cb";
+              next = "]x";
+              none = "c0";
+              ours = "co";
+              prev = "[x";
+              theirs = "ct";
             };
             disable_diagnostics = false;
             highlights = {
@@ -71,30 +66,30 @@
 
       keymaps = [
         {
-          action = ":GitBlameOpenCommitURL<CR>";
-          key = "<leader>gb";
-          options = {
-            silent = true;
-            noremap = true;
-            desc = "Open git blame URL";
-          };
-        }
-        {
-          action = ":DiffviewOpen<CR>";
+          action = ":Git<CR>";
           key = "<leader>ldo";
           options = {
             silent = true;
             noremap = true;
-            desc = "Diffview open";
+            desc = "Fugitive status";
           };
         }
         {
-          action = ":DiffviewClose<CR>";
+          action = ":Gvdiffsplit HEAD~1<CR>";
+          key = "<leader>ldh";
+          options = {
+            silent = true;
+            noremap = true;
+            desc = "Fugitive diff vs HEAD~1 (current file)";
+          };
+        }
+        {
+          action = "<C-w>c";
           key = "<leader>ldp";
           options = {
             silent = true;
             noremap = true;
-            desc = "Diffview close";
+            desc = "Close window";
           };
         }
       ];
