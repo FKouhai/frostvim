@@ -18,6 +18,7 @@
           settings = {
             input.enabled = true;
             terminal.enable = true;
+            image.enabled = true;
             dashboard = {
               enabled = true;
               width = 60;
