@@ -14,6 +14,10 @@
     (lib.mkIf config.telekasten.enable {
       plugins.telekasten = {
         enable = true;
+        lazyLoad = {
+          enable = true;
+          settings.cmd = [ "Telekasten" ];
+        };
         settings = {
           home = {
             __raw = "vim.fn.expand(\"~/vaults/personal/notes/\")";
