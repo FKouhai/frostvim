@@ -18,6 +18,84 @@
           settings = {
             input.enabled = true;
             terminal.enable = true;
+            dashboard = {
+              enabled = true;
+              width = 60;
+              formats.header = {
+                __unkeyed-1 = "%s";
+                align = "left";
+              };
+              # No "startup" section: it requires lazy.nvim's stats module, absent under nixvim
+              sections = [
+                { section = "header"; }
+                {
+                  section = "keys";
+                  gap = 1;
+                  padding = 1;
+                }
+                {
+                  title = "MRU";
+                  padding = 1;
+                }
+                {
+                  section = "recent_files";
+                  limit = 8;
+                  padding = 1;
+                }
+              ];
+              preset = {
+                header = builtins.concatStringsSep "\n" [
+                  "                                               "
+                  "            ▗▄▄▄       ▗▄▄▄▄    ▄▄▄▖           "
+                  "            ▜███▙       ▜███▙  ▟███▛           "
+                  "             ▜███▙       ▜███▙▟███▛            "
+                  "              ▜███▙       ▜██████▛             "
+                  "       ▟█████████████████▙ ▜████▛     ▟▙       "
+                  "      ▟███████████████████▙ ▜███▙    ▟██▙      "
+                  "             ▄▄▄▄▖           ▜███▙  ▟███▛      "
+                  "            ▟███▛             ▜██▛ ▟███▛       "
+                  "           ▟███▛               ▜▛ ▟███▛        "
+                  "  ▟███████████▛                  ▟██████████▙  "
+                  "  ▜██████████▛                  ▟███████████▛  "
+                  "        ▟███▛ ▟▙               ▟███▛           "
+                  "       ▟███▛ ▟██▙             ▟███▛            "
+                  "      ▟███▛  ▜███▙           ▝▀▀▀▀             "
+                  "      ▜██▛    ▜███▙ ▜██████████████████▛       "
+                  "       ▜▛     ▟████▙ ▜████████████████▛        "
+                  "             ▟██████▙       ▜███▙              "
+                  "            ▟███▛▜███▙       ▜███▙             "
+                  "           ▟███▛  ▜███▙       ▜███▙            "
+                  "           ▝▀▀▀    ▀▀▀▀▘       ▀▀▀▘            "
+                  "                                               "
+                ];
+                keys = [
+                  {
+                    icon = "";
+                    key = "f";
+                    desc = "Files";
+                    action = ":lua Snacks.picker.files()";
+                  }
+                  {
+                    icon = "";
+                    key = "a";
+                    desc = "Apps";
+                    action = ":lua Snacks.picker.files({ cwd = '~/.local/share/applications' })";
+                  }
+                  {
+                    icon = "";
+                    key = "d";
+                    desc = "dotfiles";
+                    action = ":lua Snacks.picker.files({ cwd = '~/.config' })";
+                  }
+                  {
+                    icon = "";
+                    key = "q";
+                    desc = "Quit";
+                    action = ":qa";
+                  }
+                ];
+              };
+            };
             picker = {
               ui_select = true;
             };
@@ -25,16 +103,26 @@
         };
       };
 
+      # Snacks dashboard groups default to dim theme links (Special/NonText) that
+      # wash out over a transparent background; pin fg to Normal's fg while
+      # respecting theme transparency (bg follows Normal, incl. transparent).
+      extraConfigLua = ''
+        local function snacks_dashboard_hl()
+          local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+          vim.api.nvim_set_hl(0, "SnacksDashboardNormal", { fg = normal.fg, bg = normal.bg })
+          vim.api.nvim_set_hl(0, "SnacksDashboardDesc", { fg = normal.fg })
+          vim.api.nvim_set_hl(0, "SnacksDashboardFile", { fg = normal.fg })
+          vim.api.nvim_set_hl(0, "SnacksDashboardDir", { fg = normal.fg })
+        end
+        snacks_dashboard_hl()
+        vim.api.nvim_create_autocmd("ColorScheme", { callback = snacks_dashboard_hl })
+      '';
+
       keymaps = [
         {
           mode = "n";
           key = "<leader><leader>";
           action.__raw = "function() Snacks.picker.smart() end";
-        }
-        {
-          mode = "n";
-          key = "<leader>s";
-          action.__raw = "function() Snacks.explorer() end";
         }
         {
           action.__raw = "function() Snacks.terminal.toggle() end";
