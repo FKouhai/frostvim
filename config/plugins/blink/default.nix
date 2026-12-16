@@ -1,4 +1,5 @@
 {
+  pkgs,
   config,
   lib,
   ...
@@ -14,6 +15,11 @@
       lib.mkMerge [
 
         {
+          # Loaded via blink's default snippet source (scans runtimepaths)
+          extraPlugins = with pkgs.vimPlugins; [
+            friendly-snippets
+          ];
+
           plugins = {
             blink-cmp = {
               enable = true;
@@ -49,9 +55,9 @@
                 };
                 signature.enabled = true;
 
-                # Use luasnip as the snippet engine so friendly-snippets (incl. nix)
-                # are properly listed and expanded via blink's built-in luasnip preset
-                snippets.preset = "luasnip";
+                # Native vim.snippet engine via blink's default preset;
+                # friendly-snippets (incl. nix) load from the runtimepath
+                snippets.preset = "default";
 
                 sources = {
                   default = [
