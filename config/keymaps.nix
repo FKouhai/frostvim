@@ -66,22 +66,6 @@
       };
     }
     {
-      action = "q";
-      key = "q";
-      options = {
-        silent = true;
-        noremap = true;
-      };
-    }
-    {
-      action = "<C-v>";
-      key = "<C-v>";
-      options = {
-        silent = true;
-        noremap = true;
-      };
-    }
-    {
       action = ":wincmd k<CR>";
       key = "<c-k>";
       options = {
