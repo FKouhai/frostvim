@@ -15,7 +15,6 @@
       extraPackages = [
         pkgs.hadolint
         pkgs.revive
-        pkgs.tflint
       ];
       plugins = {
         lint = {
@@ -23,7 +22,6 @@
           lintersByFt = {
             text = [ "value" ];
             dockerfile = [ "hadolint" ];
-            terraform = [ "tflint" ];
             go = [ "revive" ];
           };
         };
