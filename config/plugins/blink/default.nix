@@ -85,7 +85,7 @@
             };
 
             # Compatibility shim so plugins that register nvim-cmp sources
-            # (e.g. codecompanion) are picked up by blink automatically
+            # are picked up by blink automatically
             blink-compat = {
               enable = true;
               settings.impersonate_nvim_cmp = true;
