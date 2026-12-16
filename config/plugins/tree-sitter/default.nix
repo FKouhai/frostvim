@@ -20,7 +20,7 @@
             indent.enable = true;
             highlight.enable = true;
             auto_install = false;
-            ensure_instaled = "all";
+            ensure_installed = "all";
           };
         };
         treesitter-refactor = {
