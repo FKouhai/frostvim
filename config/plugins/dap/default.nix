@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  options,
   ...
 }:
 {
@@ -11,16 +10,6 @@
 
   config = lib.mkMerge [
     { dap.enable = lib.mkDefault true; }
-    (lib.mkIf (config.dap.enable && (options ? cmp) && config.cmp.enable) {
-      plugins.cmp-dap.enable = true;
-      extraConfigLua = ''
-        require("cmp").setup.filetype({ "dap-repl", "dapwatches" }, {
-          sources = require("cmp").config.sources({
-            { name = "dap" },
-          }),
-        })
-      '';
-    })
     (lib.mkIf config.dap.enable {
       plugins = {
         dap.enable = true;
