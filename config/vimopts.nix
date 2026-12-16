@@ -4,6 +4,15 @@
   ...
 }:
 {
+  # Native yank highlight (0.13 vim.hl.hl_op replaces deprecated on_yank)
+  extraConfigLua = ''
+    vim.api.nvim_create_autocmd("TextYankPost", {
+      callback = function()
+        vim.hl.hl_op()
+      end,
+    })
+  '';
+
   globals = {
     # Disable useless providers
     loaded_ruby_provider = 0; # Ruby
