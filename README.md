@@ -14,7 +14,7 @@ A Nix flake providing a customized Neovim configuration built with [Nixvim](http
 
 Every directory under `config/plugins/` and `config/colorschemes/` is automatically exposed as its own `nixvimModules.<name>` entry. Current modules:
 
-`blink` · `clipboard-image` · `git` · `go` · `images` · `kanagawa` · `lint` · `lsp` · `lualine` · `luasnip` · `lzn` · `markdown-preview` · `mini` · `oil` · `presence` · `quicker` · `snacks` · `telekasten` · `tree-sitter` · `trouble` · `ui2` · `web-devicons` · `which-key`
+`blink` · `clipboard-image` · `git` · `go` · `kanagawa` · `lint` · `lsp` · `lualine` · `lzn` · `markdown-preview` · `mini` · `oil` · `presence` · `quicker` · `snacks` · `telekasten` · `tree-sitter` · `trouble` · `ui2` · `web-devicons` · `which-key`
 
 ---
 
@@ -131,7 +131,7 @@ blink comes pre-configured with:
 - `blink-indent` (rainbow indent guides)
 - `blink-cmp-spell` (vim spellcheck as a completion source)
 - `blink-cmp-words` (dictionary word completion)
-- LuaSnip as the snippet engine (friendly-snippets included)
+- Native `vim.snippet` engine with friendly-snippets (incl. nix) via blink's default preset
 
 To bring your own completion setup entirely: `{ blink.enable = false; }`
 
