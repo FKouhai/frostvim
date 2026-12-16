@@ -19,7 +19,7 @@
             vim.lsp.buf.format({
               timeout_ms = 2000,
               filter = function(client)
-                return vim.tbl_contains({ "jdtls", "gopls", "nixd" }, client.name)
+                return vim.tbl_contains({ "jdtls", "gopls", "nixd", "rust_analyzer" }, client.name)
               end,
             })
           end,
