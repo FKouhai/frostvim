@@ -11,18 +11,22 @@
   config = lib.mkMerge [
     { lsp.enable = lib.mkDefault true; }
     (lib.mkIf config.lsp.enable {
+      # Native format-on-save (replaces lsp-format.nvim); commenting is native gc/gcc
+      extraConfigLua = ''
+        vim.api.nvim_create_autocmd("BufWritePre", {
+          pattern = "*",
+          callback = function()
+            vim.lsp.buf.format({
+              timeout_ms = 2000,
+              filter = function(client)
+                return vim.tbl_contains({ "jdtls", "gopls", "nixd" }, client.name)
+              end,
+            })
+          end,
+        })
+      '';
+
       plugins = {
-        lsp-format = {
-          enable = true;
-          lspServersToEnable = [
-            "jdtls"
-            "gopls"
-            "nixd"
-          ];
-        };
-        comment = {
-          enable = true;
-        };
         lsp = {
           enable = true;
           inlayHints = true;
