@@ -15,11 +15,24 @@
       plugins = {
         coverage = {
           enable = true;
+          lazyLoad = {
+            enable = true;
+            settings.cmd = [
+              "Coverage"
+              "CoverageLoad"
+              "CoverageLoadLcov"
+              "CoverageShow"
+              "CoverageHide"
+              "CoverageToggle"
+              "CoverageClear"
+              "CoverageSummary"
+            ];
+          };
           settings = {
             command = true;
             lang = {
               go = {
-                coverage_file.__raw = "vim.fn.getcwd() .. ' /coverage.out '";
+                coverage_file.__raw = "vim.fn.getcwd() .. '/coverage.out'";
               };
             };
           };
@@ -65,6 +78,15 @@
       };
 
       keymaps = [
+        {
+          action = ":Git blame<CR>";
+          key = "<leader>gb";
+          options = {
+            silent = true;
+            noremap = true;
+            desc = "Fugitive blame";
+          };
+        }
         {
           action = ":Git<CR>";
           key = "<leader>ldo";
