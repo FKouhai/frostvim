@@ -126,15 +126,6 @@
           action.__raw = "function() Snacks.picker.smart() end";
         }
         {
-          action.__raw = "function() Snacks.terminal.toggle() end";
-          key = "<leader>tt";
-          options = {
-            silent = true;
-            noremap = true;
-            desc = "Open snacks terminal";
-          };
-        }
-        {
           action.__raw = ''
             function()
               Snacks.terminal({"go", "run", "main.go"}, { cwd = os.getenv("PWD")})

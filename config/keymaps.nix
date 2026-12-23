@@ -97,5 +97,20 @@
         noremap = true;
       };
     }
+    {
+      action.__raw = ''
+        function()
+          vim.cmd("horizontal split")
+          vim.cmd("terminal")
+          vim.cmd.startinsert()
+        end
+      '';
+      key = "<leader>tt";
+      options = {
+        silent = true;
+        noremap = true;
+        desc = "Open horizontal split terminal";
+      };
+    }
   ];
 }
