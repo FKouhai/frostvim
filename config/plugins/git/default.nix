@@ -79,6 +79,24 @@
 
       keymaps = [
         {
+          action = ":Git stash push<CR>";
+          key = "<leader>lsp";
+          options = {
+            silent = true;
+            noremap = true;
+            desc = "Fugitive stash push";
+          };
+        }
+        {
+          action = ":Git stash pop<CR>";
+          key = "<leader>lsP";
+          options = {
+            silent = true;
+            noremap = true;
+            desc = "Fugitive stash pop";
+          };
+        }
+        {
           action = ":Git blame<CR>";
           key = "<leader>gb";
           options = {
