@@ -14,6 +14,9 @@
       url = "github:FKouhai/kanoxo-colorscheme";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    neovim-nightly-overlay = {
+      url = "github:nix-community/neovim-nightly-overlay";
+    };
   };
 
   outputs =
@@ -88,7 +91,10 @@
           nixvim' = nixvim.legacyPackages.${system};
           nixvimModule = {
             inherit pkgs;
-            module = import ./config;
+            module = {
+              imports = [ (import ./config) ];
+              package = lib.mkForce inputs.neovim-nightly-overlay.packages.${system}.default;
+            };
             extraSpecialArgs = {
               inherit inputs;
             };
