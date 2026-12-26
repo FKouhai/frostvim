@@ -83,11 +83,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797356039,
-        "narHash": "sha256-tcArSCHE3NXz85mRaWILY3H+Pffw3aNqSVeQSX7RCD4=",
+        "lastModified": 1798291359,
+        "narHash": "sha256-galekXZ5DqiCqojeDw+g+U7n2793hzTyPeMm387XxFM=",
         "owner": "FKouhai",
         "repo": "kanoxo-colorscheme",
-        "rev": "b46f0491900725c8032e7b4eb4994ea6e6c5da2a",
+        "rev": "414b0f89650bd8b81800b0782da906b912364905",
         "type": "github"
       },
       "original": {
