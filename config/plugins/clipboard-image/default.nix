@@ -14,7 +14,7 @@
     (lib.mkIf config.clipboard-image.enable {
       plugins.clipboard-image = {
         enable = true;
-        clipboardPackage = pkgs.wl-clipboard;
+        clipboardPackage = if pkgs.stdenv.hostPlatform.isLinux then pkgs.wl-clipboard else pkgs.pngpaste;
         settings = {
           img_dir.__raw = "vim.fn.expand('~/vaults/personal/assets/imgs')";
           affix = "![]({img_path})";
