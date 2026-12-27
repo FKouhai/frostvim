@@ -28,6 +28,17 @@ nix run github:FKouhai/frostvim/main
 
 ---
 
+## Binary cache
+We provide a binary cache for x86-64-linux and aarch64-linux, in order to set it up add the following to your nix config:
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://cache.fkouhailabs.net/nix-cache" ];
+  extra-trusted-public-keys = [
+    "circus-1:agt2bH8qL7nOXFh1RwCh3QGgGwVQkH235fKs+h09kNo="
+  ];
+};
+```
 ## Using frostvim downstream
 
 ### Home Manager (recommended)
