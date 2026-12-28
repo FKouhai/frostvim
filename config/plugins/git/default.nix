@@ -77,6 +77,23 @@
         };
       };
 
+      autoCmd = [
+        {
+          event = "FileType";
+          pattern = "fugitive";
+          callback.__raw = ''
+            function()
+              local buf = vim.api.nvim_get_current_buf()
+              vim.keymap.set("n", "cg", ":Git commit -s<CR>", {
+                buffer = buf,
+                silent = true,
+                desc = "Fugitive commit -s (signoff)",
+              })
+            end
+          '';
+        }
+      ];
+
       keymaps = [
         {
           action = ":Git stash push<CR>";
