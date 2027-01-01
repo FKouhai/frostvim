@@ -23,15 +23,6 @@
             ensure_installed = "all";
           };
         };
-        treesitter-refactor = {
-          enable = false;
-          settings = {
-            highlight_definitions = {
-              enable = true;
-              clear_on_cursor_move = false;
-            };
-          };
-        };
         hmts.enable = false;
       };
     })
